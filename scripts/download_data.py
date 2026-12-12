@@ -11,11 +11,11 @@ import requests
 BTS = {
     "2023_1": (
         "https://transtats.bts.gov/PREZIP/"
-        "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2023_1.zip"
+        "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1.zip"
     ),
     "2023_7": (
         "https://transtats.bts.gov/PREZIP/"
-        "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2023_7.zip"
+        "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_7.zip"
     ),
 }
 DEFAULT_SHARD = Path("/tmp/shardB-data")

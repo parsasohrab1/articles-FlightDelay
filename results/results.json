@@ -7,101 +7,101 @@
     "train_rows": 355299,
     "test_rows": 171898,
     "split": "jan_early_days_vs_late_days",
-    "accuracy": 0.8152101827828131,
-    "roc_auc": 0.6201186834001029,
+    "accuracy": 0.8147971471454002,
+    "roc_auc": 0.6201475969598097,
     "positive_rate": 0.18238141223283574
   },
   "external_july": {
     "train_month": "2023-01",
     "test_month": "2023-07",
     "test_rows": 585058,
-    "accuracy": 0.7215626484895514,
-    "roc_auc": 0.6454306607749668,
+    "accuracy": 0.7215387192380927,
+    "roc_auc": 0.6449098495650484,
     "positive_rate": 0.2795791186514841
   },
   "leave_one_carrier_out": {
     "n_carriers": 12,
-    "mean_roc_auc": 0.6269506411804676,
+    "mean_roc_auc": 0.6263699123830053,
     "per_carrier": [
       {
         "held_carrier": "WN",
         "accuracy": 0.7840530647070156,
-        "roc_auc": 0.6876357047628493,
+        "roc_auc": 0.6878502613708795,
         "positive_rate": 0.21594693529298434
       },
       {
         "held_carrier": "DL",
-        "accuracy": 0.7995135650841855,
-        "roc_auc": 0.6194132951311977,
+        "accuracy": 0.8001316868004139,
+        "roc_auc": 0.6205699771241193,
         "positive_rate": 0.19415740603878043
       },
       {
         "held_carrier": "AA",
         "accuracy": 0.8043537452010783,
-        "roc_auc": 0.6274264168564029,
+        "roc_auc": 0.6289608208569842,
         "positive_rate": 0.19564625479892178
       },
       {
         "held_carrier": "UA",
-        "accuracy": 0.7855334925671099,
-        "roc_auc": 0.649700337712247,
+        "accuracy": 0.7855513172435921,
+        "roc_auc": 0.6459982120894467,
         "positive_rate": 0.21446650743289009
       },
       {
         "held_carrier": "OO",
         "accuracy": 0.8129108272355203,
-        "roc_auc": 0.5720475988733622,
+        "roc_auc": 0.5730695509791148,
         "positive_rate": 0.18708917276447973
       },
       {
         "held_carrier": "YX",
         "accuracy": 0.8769179591667013,
-        "roc_auc": 0.6558721131036674,
+        "roc_auc": 0.6553483034578037,
         "positive_rate": 0.12308204083329868
       },
       {
         "held_carrier": "B6",
         "accuracy": 0.7474540865175385,
-        "roc_auc": 0.644547991414369,
+        "roc_auc": 0.6406199574029494,
         "positive_rate": 0.25254591348246147
       },
       {
         "held_carrier": "NK",
         "accuracy": 0.7218006370620199,
-        "roc_auc": 0.6328219586738653,
+        "roc_auc": 0.6344158669142512,
         "positive_rate": 0.27819936293798014
       },
       {
         "held_carrier": "AS",
         "accuracy": 0.8195767468204521,
-        "roc_auc": 0.5654036005270491,
+        "roc_auc": 0.5626645235572776,
         "positive_rate": 0.1804232531795479
       },
       {
         "held_carrier": "MQ",
         "accuracy": 0.8269577080491133,
-        "roc_auc": 0.5998241141811305,
+        "roc_auc": 0.5979607367097567,
         "positive_rate": 0.17304229195088677
       },
       {
         "held_carrier": "9E",
         "accuracy": 0.8207008475085652,
-        "roc_auc": 0.6230450041568989,
+        "roc_auc": 0.6217817301803134,
         "positive_rate": 0.17929915249143474
       },
       {
         "held_carrier": "OH",
         "accuracy": 0.8791295746785361,
-        "roc_auc": 0.6456695587725712,
+        "roc_auc": 0.6471990079531684,
         "positive_rate": 0.1208704253214639
       }
     ]
   },
   "operational_daily_replay": {
     "replay_days": 14,
-    "mean_latency_ms": 1304.4677572856926,
-    "p95_latency_ms": 1628.4931434999862,
-    "mean_daily_roc_auc": 0.6244114316968925,
+    "mean_latency_ms": 678.1382268571373,
+    "p95_latency_ms": 797.2357571500083,
+    "mean_daily_roc_auc": 0.6242695452099886,
     "delay_rate_drift_std_last_week": 0.033285368956359876,
     "high_delay_low_skill_alerts": 0,
     "fit_failures": 0
