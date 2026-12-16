@@ -7,6 +7,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from flightdelay.alerts import airport_day_alerts
 from flightdelay.ingest import FEATURES, featurize
 from flightdelay.model import build_model
 
@@ -19,6 +20,7 @@ def daily_rolling_replay(jan: pd.DataFrame, min_train_days: int = 10) -> dict[st
     aucs: list[float] = []
     delay_rates: list[float] = []
     alert_count = 0
+    airport_alert_days = 0
     failures = 0
 
     start = max(min_train_days, len(days) - 14)
@@ -38,6 +40,9 @@ def daily_rolling_replay(jan: pd.DataFrame, min_train_days: int = 10) -> dict[st
             X_te = test_f[FEATURES].to_numpy(dtype=float)
             y_te = test_f["delayed_15"].to_numpy(int)
             m = model.evaluate(X_te, y_te)
+            proba = model.predict_proba(X_te)
+            alerts = airport_day_alerts(test_f, proba)
+            airport_alert_days += len(alerts)
         except Exception:
             failures += 1
             continue
@@ -57,5 +62,6 @@ def daily_rolling_replay(jan: pd.DataFrame, min_train_days: int = 10) -> dict[st
         "mean_daily_roc_auc": float(np.mean(aucs)) if aucs else float("nan"),
         "delay_rate_drift_std_last_week": drift,
         "high_delay_low_skill_alerts": alert_count,
+        "airport_day_alerts_emitted": airport_alert_days,
         "fit_failures": failures,
     }

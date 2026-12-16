@@ -1,7 +1,19 @@
 {
   "datasets": {
     "jan_rows": 527197,
-    "july_rows": 585058
+    "july_rows": 585058,
+    "provenance": {
+      "jan_2023": "huggingface_mirror",
+      "jul_2023": "huggingface_mirror"
+    }
+  },
+  "baseline_carrier_day_rate_jan": {
+    "name": "carrier_origin_weekday_historical_rate",
+    "split": "jan_early_days_vs_late_days",
+    "test_rows": 171898,
+    "accuracy": 0.8080256896531665,
+    "roc_auc": 0.5635455272431373,
+    "positive_rate": 0.18238141223283574
   },
   "temporal_holdout_jan": {
     "train_rows": 355299,
@@ -99,16 +111,22 @@
   },
   "operational_daily_replay": {
     "replay_days": 14,
-    "mean_latency_ms": 678.1382268571373,
-    "p95_latency_ms": 797.2357571500083,
+    "mean_latency_ms": 783.1577774285746,
+    "p95_latency_ms": 933.0509089499827,
     "mean_daily_roc_auc": 0.6242695452099886,
     "delay_rate_drift_std_last_week": 0.033285368956359876,
     "high_delay_low_skill_alerts": 0,
+    "airport_day_alerts_emitted": 53,
     "fit_failures": 0
   },
   "delay_alerts_last_day": {
     "count": 0,
-    "samples": []
+    "samples": [],
+    "calibration": {
+      "alerted_airports": 0,
+      "mean_realized_delay_rate_alerted": null
+    }
   },
-  "trl_scope": "TRL5: departure delay (>15 min) classification validated on full BTS On-Time Performance months Jan and Jul 2023 with temporal day holdout within January, independent July season external test, leave-one-carrier-out checks, and daily rolling operational replay with latency/drift/failure reporting."
+  "maturity_level": 5,
+  "maturity_scope": "Maturity level 5: departure delay (>15 min) classification validated on full BTS On-Time Performance months Jan and Jul 2023 with temporal day holdout within January, independent July season external test, leave-one-carrier-out checks, carrier-day-rate baseline comparison, airport-day alert replay, and daily rolling operational replay with latency/drift/failure reporting. Not demonstrated: airline operations control integration or live FAA SWIM feeds."
 }
