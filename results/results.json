@@ -1,114 +1,1423 @@
 {
-  "datasets": {
-    "jan_rows": 527197,
-    "july_rows": 585058
+  "dataset": {
+    "name": "US DOT BTS Reporting Carrier On-Time Performance",
+    "canonical_url": "https://www.transtats.bts.gov/",
+    "licence": "US government public domain",
+    "label": "delayed_15 is 1 when DepDelay is at least 15 minutes on operated flights",
+    "decision_time": "Observed inbound delay is the previous operated leg's arrival delay only when that aircraft has arrived at this origin at or before scheduled departure. Scheduled turn slack is known from the operated rotation's scheduled times and does not use same-flight actual departure time.",
+    "link_rule": {
+      "min_scheduled_turn_min": 20,
+      "max_scheduled_turn_min": 720,
+      "same_tail": true,
+      "previous_destination_equals_origin": true
+    },
+    "event": {
+      "airport_day_min_flights": 40,
+      "elevated_delay_rate": 0.25
+    },
+    "months": {
+      "2023-01": {
+        "rows": 527197,
+        "delay_rate_ge_15": 0.210691638988841,
+        "mean_dep_delay_min": 12.840955088894663,
+        "scheduled_turn_share": 0.7399245443354192,
+        "observed_inbound_share": 0.7123162688710293,
+        "origins": 339,
+        "carriers": 15,
+        "days": 31
+      },
+      "2023-07": {
+        "rows": 585058,
+        "delay_rate_ge_15": 0.2875441409227803,
+        "mean_dep_delay_min": 21.110546304810804,
+        "scheduled_turn_share": 0.7357014176372257,
+        "observed_inbound_share": 0.6971684858595216,
+        "origins": 336,
+        "carriers": 15,
+        "days": 31
+      }
+    },
+    "access": {
+      "canonical_dataset": "US DOT BTS Reporting Carrier On-Time Performance",
+      "canonical_url": "https://www.transtats.bts.gov/",
+      "licence": "US government public domain",
+      "mirror_note": "huggingface.co/datasets/NunoBatista/bts-ontime-2022-2023 is a public column subset of the TranStats PREZIP months. Rows are the BTS rows.",
+      "months": [
+        {
+          "month": "2023_01",
+          "path": "/workspace/data/bts_2023_01.csv.gz",
+          "source": "public_extract_of_prezip",
+          "url": "https://huggingface.co/datasets/NunoBatista/bts-ontime-2022-2023/resolve/main/data/bts_2023_01.csv.gz",
+          "official_url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1.zip",
+          "official_error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        },
+        {
+          "month": "2023_07",
+          "path": "/workspace/data/bts_2023_07.csv.gz",
+          "source": "public_extract_of_prezip",
+          "url": "https://huggingface.co/datasets/NunoBatista/bts-ontime-2022-2023/resolve/main/data/bts_2023_07.csv.gz",
+          "official_url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_7.zip",
+          "official_error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        }
+      ],
+      "sha256": {
+        "bts_2023_01.csv.gz": "838cd60fd8f1360337e1f9e8f56764f7b5a652ab53d4d458748a4e6124dd8671",
+        "bts_2023_07.csv.gz": "712cd3277822ea321b72d14e33226c5335c0574eb733d9066ecc68f591688153"
+      }
+    }
   },
-  "temporal_holdout_jan": {
+  "mechanism": {
+    "2023-01": {
+      "inbound_delay_bins": [
+        {
+          "bin": "early",
+          "n": 235316,
+          "outbound_delay_rate": 0.08288854136565299,
+          "mean_dep_delay_min": 1.6550043345968826
+        },
+        {
+          "bin": "0_to_15",
+          "n": 70264,
+          "outbound_delay_rate": 0.1560685415006262,
+          "mean_dep_delay_min": 6.700074006603666
+        },
+        {
+          "bin": "15_to_45",
+          "n": 45272,
+          "outbound_delay_rate": 0.42644460151970315,
+          "mean_dep_delay_min": 17.491871355363138
+        },
+        {
+          "bin": "45_to_90",
+          "n": 15868,
+          "outbound_delay_rate": 0.4860095790269725,
+          "mean_dep_delay_min": 27.769599193345098
+        },
+        {
+          "bin": "90_or_more",
+          "n": 8811,
+          "outbound_delay_rate": 0.3740778572239246,
+          "mean_dep_delay_min": 28.71399387129724
+        }
+      ],
+      "scheduled_slack_bins": [
+        {
+          "bin": "20_to_45",
+          "n": 46785,
+          "outbound_delay_rate": 0.22430266110932992,
+          "mean_dep_delay_min": 10.851832852409961
+        },
+        {
+          "bin": "45_to_75",
+          "n": 120476,
+          "outbound_delay_rate": 0.2081742421727149,
+          "mean_dep_delay_min": 10.678699492015006
+        },
+        {
+          "bin": "75_to_120",
+          "n": 61698,
+          "outbound_delay_rate": 0.21858082920029823,
+          "mean_dep_delay_min": 11.099144218613246
+        },
+        {
+          "bin": "120_to_720",
+          "n": 161127,
+          "outbound_delay_rate": 0.15913534044573535,
+          "mean_dep_delay_min": 9.006020095949157
+        }
+      ],
+      "no_observed_inbound": {
+        "n": 151666,
+        "outbound_delay_rate": 0.331590468529532
+      },
+      "note": "Descriptive association on operated flights. Not a test-set score."
+    },
+    "2023-07": {
+      "inbound_delay_bins": [
+        {
+          "bin": "early",
+          "n": 234455,
+          "outbound_delay_rate": 0.12261628030965431,
+          "mean_dep_delay_min": 5.23554626687424
+        },
+        {
+          "bin": "0_to_15",
+          "n": 76676,
+          "outbound_delay_rate": 0.22059053680421514,
+          "mean_dep_delay_min": 11.151677187125046
+        },
+        {
+          "bin": "15_to_45",
+          "n": 57058,
+          "outbound_delay_rate": 0.5069578323810859,
+          "mean_dep_delay_min": 22.930386624136844
+        },
+        {
+          "bin": "45_to_90",
+          "n": 23949,
+          "outbound_delay_rate": 0.47459184099544865,
+          "mean_dep_delay_min": 30.18389076788175
+        },
+        {
+          "bin": "90_or_more",
+          "n": 15746,
+          "outbound_delay_rate": 0.3217325034929506,
+          "mean_dep_delay_min": 27.186269528769213
+        }
+      ],
+      "scheduled_slack_bins": [
+        {
+          "bin": "20_to_45",
+          "n": 52921,
+          "outbound_delay_rate": 0.30462387332061,
+          "mean_dep_delay_min": 18.23098580903611
+        },
+        {
+          "bin": "45_to_75",
+          "n": 139924,
+          "outbound_delay_rate": 0.29350933363826076,
+          "mean_dep_delay_min": 19.832237500357337
+        },
+        {
+          "bin": "75_to_120",
+          "n": 63681,
+          "outbound_delay_rate": 0.3016912422857681,
+          "mean_dep_delay_min": 19.414943232675366
+        },
+        {
+          "bin": "120_to_720",
+          "n": 173902,
+          "outbound_delay_rate": 0.2091005278835206,
+          "mean_dep_delay_min": 13.429310761233339
+        }
+      ],
+      "no_observed_inbound": {
+        "n": 177174,
+        "outbound_delay_rate": 0.43578628918464335
+      },
+      "note": "Descriptive association on operated flights. Not a test-set score."
+    }
+  },
+  "model": {
+    "hgb": "HistGradientBoostingClassifier",
+    "max_iter": 60,
+    "random_state": 42,
+    "schedule_features": [
+      "DayOfWeek",
+      "dep_hour",
+      "Distance",
+      "scheduled_turn_slack_min",
+      "carrier_idx",
+      "origin_idx",
+      "dest_idx"
+    ],
+    "inbound_features": [
+      "DayOfWeek",
+      "dep_hour",
+      "Distance",
+      "scheduled_turn_slack_min",
+      "carrier_idx",
+      "origin_idx",
+      "dest_idx",
+      "inbound_arr_delay_min"
+    ],
+    "baselines": [
+      "origin-hour historical delay rate",
+      "L2 logistic regression on schedule features",
+      "histogram gradient boosting on schedule features"
+    ]
+  },
+  "temporal_holdout_january": {
     "train_rows": 355299,
     "test_rows": 171898,
-    "split": "jan_early_days_vs_late_days",
-    "accuracy": 0.8147971471454002,
-    "roc_auc": 0.6201475969598097,
-    "positive_rate": 0.18238141223283574
+    "train_days": [
+      "2023-01-01",
+      "2023-01-02",
+      "2023-01-03",
+      "2023-01-04",
+      "2023-01-05",
+      "2023-01-06",
+      "2023-01-07",
+      "2023-01-08",
+      "2023-01-09",
+      "2023-01-10",
+      "2023-01-11",
+      "2023-01-12",
+      "2023-01-13",
+      "2023-01-14",
+      "2023-01-15",
+      "2023-01-16",
+      "2023-01-17",
+      "2023-01-18",
+      "2023-01-19",
+      "2023-01-20",
+      "2023-01-21"
+    ],
+    "test_days": [
+      "2023-01-22",
+      "2023-01-23",
+      "2023-01-24",
+      "2023-01-25",
+      "2023-01-26",
+      "2023-01-27",
+      "2023-01-28",
+      "2023-01-29",
+      "2023-01-30",
+      "2023-01-31"
+    ],
+    "train_airport_day_realized_p80": 0.2980132450331126,
+    "flight": {
+      "origin_hour_rate": {
+        "n": 171898,
+        "positive_rate": 0.18917032193510105,
+        "accuracy_at_0_5": 0.8099163457399156,
+        "majority_class_accuracy": 0.8108296780648989,
+        "brier": 0.15098140739638274,
+        "roc_auc": 0.620041887393894,
+        "average_precision": 0.26515289898447447,
+        "roc_auc_ci95": [
+          0.6005981426824002,
+          0.6370454756848194
+        ],
+        "average_precision_ci95": [
+          0.23099212852306317,
+          0.2966496077045219
+        ]
+      },
+      "logistic_schedule": {
+        "n": 171898,
+        "positive_rate": 0.18917032193510105,
+        "accuracy_at_0_5": 0.8100036067900732,
+        "majority_class_accuracy": 0.8108296780648989,
+        "brier": 0.15259059724456536,
+        "roc_auc": 0.5997583083028792,
+        "average_precision": 0.24587259448926577,
+        "roc_auc_ci95": [
+          0.5799198249288047,
+          0.6218843442492172
+        ],
+        "average_precision_ci95": [
+          0.21296556170703285,
+          0.2810808363385296
+        ]
+      },
+      "hgb_schedule": {
+        "n": 171898,
+        "positive_rate": 0.18917032193510105,
+        "accuracy_at_0_5": 0.8095323971192219,
+        "majority_class_accuracy": 0.8108296780648989,
+        "brier": 0.15071825853650136,
+        "roc_auc": 0.6298293612162448,
+        "average_precision": 0.2617421816131815,
+        "roc_auc_ci95": [
+          0.5949190896080848,
+          0.6599897397882372
+        ],
+        "average_precision_ci95": [
+          0.23124204903212894,
+          0.31543376884547397
+        ]
+      },
+      "hgb_inbound": {
+        "n": 171898,
+        "positive_rate": 0.18917032193510105,
+        "accuracy_at_0_5": 0.8541053415397503,
+        "majority_class_accuracy": 0.8108296780648989,
+        "brier": 0.11437605178773039,
+        "roc_auc": 0.7929542908831111,
+        "average_precision": 0.5879389222648328,
+        "roc_auc_ci95": [
+          0.7817269957204553,
+          0.8041371675994504
+        ],
+        "average_precision_ci95": [
+          0.5551534915187855,
+          0.6159201583008044
+        ]
+      }
+    },
+    "airport_day": {
+      "origin_hour_rate": {
+        "n_airport_days": 775,
+        "event_rate_at_0_25": 0.17548387096774193,
+        "always_alert_precision_at_0_25": 0.17548387096774193,
+        "spearman_predicted_vs_realized": 0.21895194468148402,
+        "average_precision_event_0_25": 0.2587304943041623,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.2620689655172414,
+          "recall": 0.27941176470588236,
+          "n_alerts": 145,
+          "n_events": 136,
+          "n_airport_days": 775,
+          "precision_ci95": [
+            0.1726310380267215,
+            0.3448735632183908
+          ],
+          "recall_ci95": [
+            0.2241947334391348,
+            0.3536210779745261
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2980132450331126,
+          "precision": 0.32,
+          "recall": 0.11940298507462686,
+          "n_alerts": 25,
+          "n_events": 67,
+          "n_airport_days": 775
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.0874, 0.164]",
+            "n": 97,
+            "predicted_mean": 0.14922668243557838,
+            "realized_mean": 0.13397374823026162
+          },
+          {
+            "bin": "(0.164, 0.175]",
+            "n": 98,
+            "predicted_mean": 0.17031056057815128,
+            "realized_mean": 0.16388732698595698
+          },
+          {
+            "bin": "(0.175, 0.188]",
+            "n": 96,
+            "predicted_mean": 0.18142305341114254,
+            "realized_mean": 0.16170116853176061
+          },
+          {
+            "bin": "(0.188, 0.2]",
+            "n": 97,
+            "predicted_mean": 0.1949219870460338,
+            "realized_mean": 0.18827009429388367
+          },
+          {
+            "bin": "(0.2, 0.215]",
+            "n": 96,
+            "predicted_mean": 0.20586612370102908,
+            "realized_mean": 0.18298016782861662
+          },
+          {
+            "bin": "(0.215, 0.241]",
+            "n": 97,
+            "predicted_mean": 0.22765376452221273,
+            "realized_mean": 0.15800674771088996
+          },
+          {
+            "bin": "(0.241, 0.271]",
+            "n": 97,
+            "predicted_mean": 0.2542957435084045,
+            "realized_mean": 0.20124495612361235
+          },
+          {
+            "bin": "(0.271, 0.335]",
+            "n": 97,
+            "predicted_mean": 0.29200032263636433,
+            "realized_mean": 0.20745848915186715
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.18127585978517438,
+          0.33251332036095416
+        ]
+      },
+      "logistic_schedule": {
+        "n_airport_days": 775,
+        "event_rate_at_0_25": 0.17548387096774193,
+        "always_alert_precision_at_0_25": 0.17548387096774193,
+        "spearman_predicted_vs_realized": 0.06195613151974409,
+        "average_precision_event_0_25": 0.19955750246773657,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.1945945945945946,
+          "recall": 0.2647058823529412,
+          "n_alerts": 185,
+          "n_events": 136,
+          "n_airport_days": 775,
+          "precision_ci95": [
+            0.10264605216570283,
+            0.3108274257864422
+          ],
+          "recall_ci95": [
+            0.07026701626712328,
+            0.49112103174603167
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2980132450331126,
+          "precision": 0.1875,
+          "recall": 0.04477611940298507,
+          "n_alerts": 16,
+          "n_events": 67,
+          "n_airport_days": 775
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.123, 0.171]",
+            "n": 97,
+            "predicted_mean": 0.15843913506974008,
+            "realized_mean": 0.15816272246666097
+          },
+          {
+            "bin": "(0.171, 0.187]",
+            "n": 97,
+            "predicted_mean": 0.18013037623183384,
+            "realized_mean": 0.17455925728621272
+          },
+          {
+            "bin": "(0.187, 0.203]",
+            "n": 97,
+            "predicted_mean": 0.195252454887857,
+            "realized_mean": 0.17082070297950827
+          },
+          {
+            "bin": "(0.203, 0.218]",
+            "n": 97,
+            "predicted_mean": 0.20955348606848404,
+            "realized_mean": 0.164177906709843
+          },
+          {
+            "bin": "(0.218, 0.232]",
+            "n": 96,
+            "predicted_mean": 0.2249325327876562,
+            "realized_mean": 0.1947849718297433
+          },
+          {
+            "bin": "(0.232, 0.249]",
+            "n": 97,
+            "predicted_mean": 0.24008049815138247,
+            "realized_mean": 0.17898349757106152
+          },
+          {
+            "bin": "(0.249, 0.27]",
+            "n": 97,
+            "predicted_mean": 0.25889636114564063,
+            "realized_mean": 0.16173644459938993
+          },
+          {
+            "bin": "(0.27, 0.329]",
+            "n": 97,
+            "predicted_mean": 0.2871018021691424,
+            "realized_mean": 0.19444143214077286
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.14226431775154819,
+          0.27991246390906527
+        ]
+      },
+      "hgb_schedule": {
+        "n_airport_days": 775,
+        "event_rate_at_0_25": 0.17548387096774193,
+        "always_alert_precision_at_0_25": 0.17548387096774193,
+        "spearman_predicted_vs_realized": 0.2157642909773361,
+        "average_precision_event_0_25": 0.24060938941469603,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.2740740740740741,
+          "recall": 0.27205882352941174,
+          "n_alerts": 135,
+          "n_events": 136,
+          "n_airport_days": 775,
+          "precision_ci95": [
+            0.15482346131584024,
+            0.4377943840579707
+          ],
+          "recall_ci95": [
+            0.072363334237656,
+            0.5419434348023626
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2980132450331126,
+          "precision": 0.1095890410958904,
+          "recall": 0.11940298507462686,
+          "n_alerts": 73,
+          "n_events": 67,
+          "n_airport_days": 775
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.102, 0.154]",
+            "n": 97,
+            "predicted_mean": 0.14103641321935997,
+            "realized_mean": 0.12719788254428846
+          },
+          {
+            "bin": "(0.154, 0.169]",
+            "n": 97,
+            "predicted_mean": 0.16155084787884197,
+            "realized_mean": 0.1485054618048708
+          },
+          {
+            "bin": "(0.169, 0.185]",
+            "n": 97,
+            "predicted_mean": 0.17773605656753208,
+            "realized_mean": 0.16793263016028306
+          },
+          {
+            "bin": "(0.185, 0.198]",
+            "n": 97,
+            "predicted_mean": 0.19235664389727256,
+            "realized_mean": 0.19066910336936316
+          },
+          {
+            "bin": "(0.198, 0.214]",
+            "n": 96,
+            "predicted_mean": 0.20528837866623859,
+            "realized_mean": 0.19468491406106478
+          },
+          {
+            "bin": "(0.214, 0.233]",
+            "n": 97,
+            "predicted_mean": 0.2229756071573027,
+            "realized_mean": 0.1875870431153789
+          },
+          {
+            "bin": "(0.233, 0.268]",
+            "n": 97,
+            "predicted_mean": 0.24822135106275287,
+            "realized_mean": 0.18724294273087366
+          },
+          {
+            "bin": "(0.268, 0.471]",
+            "n": 97,
+            "predicted_mean": 0.33473793981536576,
+            "realized_mean": 0.19384592627368133
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.17612287471268478,
+          0.3587279162169788
+        ]
+      },
+      "hgb_inbound": {
+        "n_airport_days": 775,
+        "event_rate_at_0_25": 0.17548387096774193,
+        "always_alert_precision_at_0_25": 0.17548387096774193,
+        "spearman_predicted_vs_realized": 0.6787220239613149,
+        "average_precision_event_0_25": 0.5713167479898327,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.56,
+          "recall": 0.6176470588235294,
+          "n_alerts": 150,
+          "n_events": 136,
+          "n_airport_days": 775,
+          "precision_ci95": [
+            0.4285530191458026,
+            0.7685028415818137
+          ],
+          "recall_ci95": [
+            0.4999015748031496,
+            0.7868574929971988
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2980132450331126,
+          "precision": 0.49056603773584906,
+          "recall": 0.3880597014925373,
+          "n_alerts": 53,
+          "n_events": 67,
+          "n_airport_days": 775
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.0765, 0.141]",
+            "n": 97,
+            "predicted_mean": 0.1219624472897199,
+            "realized_mean": 0.08824941260126874
+          },
+          {
+            "bin": "(0.141, 0.167]",
+            "n": 97,
+            "predicted_mean": 0.15390088629717197,
+            "realized_mean": 0.12146632267508392
+          },
+          {
+            "bin": "(0.167, 0.18]",
+            "n": 97,
+            "predicted_mean": 0.17317744065101268,
+            "realized_mean": 0.1357440161808988
+          },
+          {
+            "bin": "(0.18, 0.197]",
+            "n": 97,
+            "predicted_mean": 0.18894609641496848,
+            "realized_mean": 0.15058567984913118
+          },
+          {
+            "bin": "(0.197, 0.218]",
+            "n": 96,
+            "predicted_mean": 0.2073319032624014,
+            "realized_mean": 0.17434816512252313
+          },
+          {
+            "bin": "(0.218, 0.236]",
+            "n": 97,
+            "predicted_mean": 0.22712157663051064,
+            "realized_mean": 0.20262348855809467
+          },
+          {
+            "bin": "(0.236, 0.268]",
+            "n": 97,
+            "predicted_mean": 0.25155227936417685,
+            "realized_mean": 0.22355754179718926
+          },
+          {
+            "bin": "(0.268, 0.423]",
+            "n": 97,
+            "predicted_mean": 0.309575882720151,
+            "realized_mean": 0.3008816200700624
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.4997537464377694,
+          0.7440597620596846
+        ]
+      }
+    },
+    "differences": {
+      "hgb_inbound_minus_hgb_schedule": {
+        "roc_auc": {
+          "estimate": 0.16312492966686631,
+          "ci95": [
+            0.1418837270989818,
+            0.1884236746433477
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        },
+        "average_precision": {
+          "estimate": 0.3261967406516513,
+          "ci95": [
+            0.2929834068473794,
+            0.34431181241271075
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        },
+        "airport_average_precision_event_0_25": {
+          "estimate": 0.33070735857513667,
+          "ci95": [
+            0.24418912607186655,
+            0.5187734841708534
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        },
+        "airport_precision_at_0_25": {
+          "estimate": 0.28592592592592597,
+          "ci95": [
+            0.1579145279923863,
+            0.530595551653497
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        }
+      },
+      "hgb_schedule_minus_origin_hour_rate": {
+        "roc_auc": {
+          "estimate": 0.00978747382235079,
+          "ci95": [
+            -0.012521397168937683,
+            0.029710858806802517
+          ],
+          "n_boot": 400,
+          "n_le_0": 76,
+          "n_ge_0": 324,
+          "p_two_sided": 0.38
+        }
+      }
+    },
+    "bootstrap": {
+      "n_requested": 400,
+      "cluster": "calendar day",
+      "models_not_refit": true
+    }
   },
   "external_july": {
-    "train_month": "2023-01",
-    "test_month": "2023-07",
+    "train_rows": 527197,
     "test_rows": 585058,
-    "accuracy": 0.7215387192380927,
-    "roc_auc": 0.6449098495650484,
-    "positive_rate": 0.2795791186514841
+    "train_days": [
+      "2023-01-01",
+      "2023-01-02",
+      "2023-01-03",
+      "2023-01-04",
+      "2023-01-05",
+      "2023-01-06",
+      "2023-01-07",
+      "2023-01-08",
+      "2023-01-09",
+      "2023-01-10",
+      "2023-01-11",
+      "2023-01-12",
+      "2023-01-13",
+      "2023-01-14",
+      "2023-01-15",
+      "2023-01-16",
+      "2023-01-17",
+      "2023-01-18",
+      "2023-01-19",
+      "2023-01-20",
+      "2023-01-21",
+      "2023-01-22",
+      "2023-01-23",
+      "2023-01-24",
+      "2023-01-25",
+      "2023-01-26",
+      "2023-01-27",
+      "2023-01-28",
+      "2023-01-29",
+      "2023-01-30",
+      "2023-01-31"
+    ],
+    "test_days": [
+      "2023-07-01",
+      "2023-07-02",
+      "2023-07-03",
+      "2023-07-04",
+      "2023-07-05",
+      "2023-07-06",
+      "2023-07-07",
+      "2023-07-08",
+      "2023-07-09",
+      "2023-07-10",
+      "2023-07-11",
+      "2023-07-12",
+      "2023-07-13",
+      "2023-07-14",
+      "2023-07-15",
+      "2023-07-16",
+      "2023-07-17",
+      "2023-07-18",
+      "2023-07-19",
+      "2023-07-20",
+      "2023-07-21",
+      "2023-07-22",
+      "2023-07-23",
+      "2023-07-24",
+      "2023-07-25",
+      "2023-07-26",
+      "2023-07-27",
+      "2023-07-28",
+      "2023-07-29",
+      "2023-07-30",
+      "2023-07-31"
+    ],
+    "train_airport_day_realized_p80": 0.2727272727272727,
+    "flight": {
+      "origin_hour_rate": {
+        "n": 585058,
+        "positive_rate": 0.2875441409227803,
+        "accuracy_at_0_5": 0.7114952705543723,
+        "majority_class_accuracy": 0.7124558590772196,
+        "brier": 0.19964161075677966,
+        "roc_auc": 0.6598452847374681,
+        "average_precision": 0.41656271699669906,
+        "roc_auc_ci95": [
+          0.6537820764138745,
+          0.6656687195578601
+        ],
+        "average_precision_ci95": [
+          0.3942226485433446,
+          0.43487420321578724
+        ]
+      },
+      "logistic_schedule": {
+        "n": 585058,
+        "positive_rate": 0.2875441409227803,
+        "accuracy_at_0_5": 0.7129395718031375,
+        "majority_class_accuracy": 0.7124558590772196,
+        "brier": 0.19834437371563612,
+        "roc_auc": 0.6695543873880203,
+        "average_precision": 0.4272652290017176,
+        "roc_auc_ci95": [
+          0.6616487649178215,
+          0.6793765169968327
+        ],
+        "average_precision_ci95": [
+          0.40479703456785104,
+          0.44884404249308546
+        ]
+      },
+      "hgb_schedule": {
+        "n": 585058,
+        "positive_rate": 0.2875441409227803,
+        "accuracy_at_0_5": 0.7127481377914668,
+        "majority_class_accuracy": 0.7124558590772196,
+        "brier": 0.19810931512272223,
+        "roc_auc": 0.6590964144076031,
+        "average_precision": 0.42028393111441936,
+        "roc_auc_ci95": [
+          0.6376326513095608,
+          0.6825929487594204
+        ],
+        "average_precision_ci95": [
+          0.3980083458662354,
+          0.45207562902716625
+        ]
+      },
+      "hgb_inbound": {
+        "n": 585058,
+        "positive_rate": 0.2875441409227803,
+        "accuracy_at_0_5": 0.7924564744008287,
+        "majority_class_accuracy": 0.7124558590772196,
+        "brier": 0.14906552356577848,
+        "roc_auc": 0.8040436998753187,
+        "average_precision": 0.6977783824222427,
+        "roc_auc_ci95": [
+          0.7973316608858089,
+          0.8108910675328468
+        ],
+        "average_precision_ci95": [
+          0.6814924581744727,
+          0.714779574510305
+        ]
+      }
+    },
+    "airport_day": {
+      "origin_hour_rate": {
+        "n_airport_days": 2534,
+        "event_rate_at_0_25": 0.5351223362273086,
+        "always_alert_precision_at_0_25": 0.5351223362273086,
+        "spearman_predicted_vs_realized": 0.3053922653976352,
+        "average_precision_event_0_25": 0.6940554193808872,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.8683127572016461,
+          "recall": 0.1556047197640118,
+          "n_alerts": 243,
+          "n_events": 1356,
+          "n_airport_days": 2534,
+          "precision_ci95": [
+            0.8083094262295082,
+            0.9146427866100524
+          ],
+          "recall_ci95": [
+            0.14444094742645744,
+            0.172478576125812
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2727272727272727,
+          "precision": 0.926605504587156,
+          "recall": 0.08977777777777778,
+          "n_alerts": 109,
+          "n_events": 1125,
+          "n_airport_days": 2534
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.103, 0.161]",
+            "n": 317,
+            "predicted_mean": 0.14666543591268869,
+            "realized_mean": 0.2284391271209929
+          },
+          {
+            "bin": "(0.161, 0.171]",
+            "n": 317,
+            "predicted_mean": 0.16555683540245453,
+            "realized_mean": 0.2529713080037724
+          },
+          {
+            "bin": "(0.171, 0.183]",
+            "n": 316,
+            "predicted_mean": 0.17640068170902115,
+            "realized_mean": 0.2374939915381506
+          },
+          {
+            "bin": "(0.183, 0.194]",
+            "n": 317,
+            "predicted_mean": 0.18837203829233592,
+            "realized_mean": 0.26342574253259626
+          },
+          {
+            "bin": "(0.194, 0.205]",
+            "n": 317,
+            "predicted_mean": 0.19967707114412792,
+            "realized_mean": 0.26974175217227336
+          },
+          {
+            "bin": "(0.205, 0.223]",
+            "n": 316,
+            "predicted_mean": 0.2127334701069465,
+            "realized_mean": 0.27359351408847665
+          },
+          {
+            "bin": "(0.223, 0.241]",
+            "n": 317,
+            "predicted_mean": 0.2301033822412837,
+            "realized_mean": 0.3039570317781205
+          },
+          {
+            "bin": "(0.241, 0.309]",
+            "n": 317,
+            "predicted_mean": 0.266882737417563,
+            "realized_mean": 0.3528048624469085
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.6379876176731311,
+          0.74579884226455
+        ]
+      },
+      "logistic_schedule": {
+        "n_airport_days": 2534,
+        "event_rate_at_0_25": 0.5351223362273086,
+        "always_alert_precision_at_0_25": 0.5351223362273086,
+        "spearman_predicted_vs_realized": 0.017175899209651884,
+        "average_precision_event_0_25": 0.5771361885884201,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.7231638418079096,
+          "recall": 0.0943952802359882,
+          "n_alerts": 177,
+          "n_events": 1356,
+          "n_airport_days": 2534,
+          "precision_ci95": [
+            0.5798757658270932,
+            0.862248408537727
+          ],
+          "recall_ci95": [
+            0.04821544766314209,
+            0.15067374699306718
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2727272727272727,
+          "precision": 1.0,
+          "recall": 0.021333333333333333,
+          "n_alerts": 24,
+          "n_events": 1125,
+          "n_airport_days": 2534
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.136, 0.176]",
+            "n": 317,
+            "predicted_mean": 0.16711763048066075,
+            "realized_mean": 0.278115418746863
+          },
+          {
+            "bin": "(0.176, 0.189]",
+            "n": 317,
+            "predicted_mean": 0.1832406080098612,
+            "realized_mean": 0.26723795186665433
+          },
+          {
+            "bin": "(0.189, 0.198]",
+            "n": 316,
+            "predicted_mean": 0.19366734920403184,
+            "realized_mean": 0.27771935091855876
+          },
+          {
+            "bin": "(0.198, 0.207]",
+            "n": 317,
+            "predicted_mean": 0.2026221620962152,
+            "realized_mean": 0.2668822688921972
+          },
+          {
+            "bin": "(0.207, 0.216]",
+            "n": 317,
+            "predicted_mean": 0.2114923130876703,
+            "realized_mean": 0.26694852384546214
+          },
+          {
+            "bin": "(0.216, 0.227]",
+            "n": 316,
+            "predicted_mean": 0.22158099600159772,
+            "realized_mean": 0.2646784619989674
+          },
+          {
+            "bin": "(0.227, 0.241]",
+            "n": 317,
+            "predicted_mean": 0.23371160460659665,
+            "realized_mean": 0.26323894231566447
+          },
+          {
+            "bin": "(0.241, 0.296]",
+            "n": 317,
+            "predicted_mean": 0.2537982798811402,
+            "realized_mean": 0.29770518178238414
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.499990555573209,
+          0.6504550172638808
+        ]
+      },
+      "hgb_schedule": {
+        "n_airport_days": 2534,
+        "event_rate_at_0_25": 0.5351223362273086,
+        "always_alert_precision_at_0_25": 0.5351223362273086,
+        "spearman_predicted_vs_realized": -0.06848119621171099,
+        "average_precision_event_0_25": 0.5229233140620875,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.43556701030927836,
+          "recall": 0.12463126843657817,
+          "n_alerts": 388,
+          "n_events": 1356,
+          "n_airport_days": 2534,
+          "precision_ci95": [
+            0.35590635671543597,
+            0.5838938421594083
+          ],
+          "recall_ci95": [
+            0.05042823694867732,
+            0.21064593301435394
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2727272727272727,
+          "precision": 0.34448160535117056,
+          "recall": 0.09155555555555556,
+          "n_alerts": 299,
+          "n_events": 1125,
+          "n_airport_days": 2534
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.115, 0.157]",
+            "n": 317,
+            "predicted_mean": 0.14523364254068882,
+            "realized_mean": 0.2921262938727651
+          },
+          {
+            "bin": "(0.157, 0.171]",
+            "n": 317,
+            "predicted_mean": 0.16486550754644289,
+            "realized_mean": 0.28579733399634316
+          },
+          {
+            "bin": "(0.171, 0.183]",
+            "n": 316,
+            "predicted_mean": 0.17710151104870483,
+            "realized_mean": 0.27017730255724215
+          },
+          {
+            "bin": "(0.183, 0.194]",
+            "n": 317,
+            "predicted_mean": 0.1883492412944302,
+            "realized_mean": 0.2594557362277903
+          },
+          {
+            "bin": "(0.194, 0.207]",
+            "n": 317,
+            "predicted_mean": 0.20045727616871828,
+            "realized_mean": 0.25273812061702344
+          },
+          {
+            "bin": "(0.207, 0.223]",
+            "n": 316,
+            "predicted_mean": 0.21420843600837766,
+            "realized_mean": 0.2762247243078022
+          },
+          {
+            "bin": "(0.223, 0.267]",
+            "n": 317,
+            "predicted_mean": 0.23940593691694526,
+            "realized_mean": 0.28826070744693055
+          },
+          {
+            "bin": "(0.267, 0.4]",
+            "n": 317,
+            "predicted_mean": 0.3098176889185605,
+            "realized_mean": 0.25775851293059415
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.4636079414797132,
+          0.5881842018687684
+        ]
+      },
+      "hgb_inbound": {
+        "n_airport_days": 2534,
+        "event_rate_at_0_25": 0.5351223362273086,
+        "always_alert_precision_at_0_25": 0.5351223362273086,
+        "spearman_predicted_vs_realized": 0.6776806976923233,
+        "average_precision_event_0_25": 0.8351895119226418,
+        "rule_0_25": {
+          "threshold": 0.25,
+          "precision": 0.8603351955307262,
+          "recall": 0.45427728613569324,
+          "n_alerts": 716,
+          "n_events": 1356,
+          "n_airport_days": 2534,
+          "precision_ci95": [
+            0.772383524487076,
+            0.94285953978907
+          ],
+          "recall_ci95": [
+            0.39069135989909376,
+            0.5097265721991524
+          ]
+        },
+        "rule_train_p80": {
+          "threshold": 0.2727272727272727,
+          "precision": 0.8726851851851852,
+          "recall": 0.33511111111111114,
+          "n_alerts": 432,
+          "n_events": 1125,
+          "n_airport_days": 2534
+        },
+        "calibration_bins": [
+          {
+            "bin": "(0.0922, 0.174]",
+            "n": 317,
+            "predicted_mean": 0.15686243357843518,
+            "realized_mean": 0.15875179871906878
+          },
+          {
+            "bin": "(0.174, 0.192]",
+            "n": 317,
+            "predicted_mean": 0.18336488335746598,
+            "realized_mean": 0.20646530211733521
+          },
+          {
+            "bin": "(0.192, 0.205]",
+            "n": 316,
+            "predicted_mean": 0.1985877245842697,
+            "realized_mean": 0.23723667332129536
+          },
+          {
+            "bin": "(0.205, 0.219]",
+            "n": 317,
+            "predicted_mean": 0.21163857928921706,
+            "realized_mean": 0.24536943523594804
+          },
+          {
+            "bin": "(0.219, 0.235]",
+            "n": 317,
+            "predicted_mean": 0.2268124520560174,
+            "realized_mean": 0.27202372636161
+          },
+          {
+            "bin": "(0.235, 0.256]",
+            "n": 316,
+            "predicted_mean": 0.24492060539035435,
+            "realized_mean": 0.3059642093362067
+          },
+          {
+            "bin": "(0.256, 0.287]",
+            "n": 317,
+            "predicted_mean": 0.2695719199626216,
+            "realized_mean": 0.33333795583181824
+          },
+          {
+            "bin": "(0.287, 0.496]",
+            "n": 317,
+            "predicted_mean": 0.32831706061589166,
+            "realized_mean": 0.4233795327864973
+          }
+        ],
+        "average_precision_event_0_25_ci95": [
+          0.7805875630331239,
+          0.8853307937441829
+        ]
+      }
+    },
+    "differences": {
+      "hgb_inbound_minus_hgb_schedule": {
+        "roc_auc": {
+          "estimate": 0.14494728546771551,
+          "ci95": [
+            0.12650472445782848,
+            0.16073509236120814
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        },
+        "average_precision": {
+          "estimate": 0.2774944513078233,
+          "ci95": [
+            0.25646949228502447,
+            0.2912395593585487
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        },
+        "airport_average_precision_event_0_25": {
+          "estimate": 0.3122661978605543,
+          "ci95": [
+            0.2676161360350454,
+            0.36297582259991906
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        },
+        "airport_precision_at_0_25": {
+          "estimate": 0.4247681852214479,
+          "ci95": [
+            0.3499188938189409,
+            0.4911392119158642
+          ],
+          "n_boot": 400,
+          "n_le_0": 0,
+          "n_ge_0": 400,
+          "p_two_sided": 0.0
+        }
+      },
+      "hgb_schedule_minus_origin_hour_rate": {
+        "roc_auc": {
+          "estimate": -0.0007488703298649257,
+          "ci95": [
+            -0.0216610256280598,
+            0.021876318091834133
+          ],
+          "n_boot": 400,
+          "n_le_0": 172,
+          "n_ge_0": 228,
+          "p_two_sided": 0.86
+        }
+      }
+    },
+    "bootstrap": {
+      "n_requested": 400,
+      "cluster": "calendar day",
+      "models_not_refit": true
+    }
   },
   "leave_one_carrier_out": {
-    "n_carriers": 12,
-    "mean_roc_auc": 0.6263699123830053,
+    "n_carriers": 6,
+    "min_rows": 5000,
+    "max_iter": 60,
+    "mean_roc_auc_origin_hour": 0.5867128115250024,
+    "mean_roc_auc_hgb_schedule": 0.6462761721051634,
+    "mean_roc_auc_hgb_inbound": 0.7882815863143571,
     "per_carrier": [
       {
         "held_carrier": "WN",
-        "accuracy": 0.7840530647070156,
-        "roc_auc": 0.6878502613708795,
-        "positive_rate": 0.21594693529298434
+        "n_test": 108999,
+        "positive_rate": 0.22478187873283242,
+        "roc_auc_origin_hour": 0.6195493692725466,
+        "roc_auc_hgb_schedule": 0.6804172064001967,
+        "roc_auc_hgb_inbound": 0.8200935446537143
       },
       {
         "held_carrier": "DL",
-        "accuracy": 0.8001316868004139,
-        "roc_auc": 0.6205699771241193,
-        "positive_rate": 0.19415740603878043
+        "n_test": 74419,
+        "positive_rate": 0.20072830863086039,
+        "roc_auc_origin_hour": 0.5786898715438056,
+        "roc_auc_hgb_schedule": 0.6449201304003331,
+        "roc_auc_hgb_inbound": 0.7598953191502713
       },
       {
         "held_carrier": "AA",
-        "accuracy": 0.8043537452010783,
-        "roc_auc": 0.6289608208569842,
-        "positive_rate": 0.19564625479892178
+        "n_test": 73454,
+        "positive_rate": 0.20209927301440359,
+        "roc_auc_origin_hour": 0.5661254307156076,
+        "roc_auc_hgb_schedule": 0.6356128635759066,
+        "roc_auc_hgb_inbound": 0.7657449804313394
       },
       {
         "held_carrier": "UA",
-        "accuracy": 0.7855513172435921,
-        "roc_auc": 0.6459982120894467,
-        "positive_rate": 0.21446650743289009
+        "n_test": 56102,
+        "positive_rate": 0.2218993975259349,
+        "roc_auc_origin_hour": 0.6146750517246093,
+        "roc_auc_hgb_schedule": 0.6538188226354014,
+        "roc_auc_hgb_inbound": 0.7604854935711983
       },
       {
         "held_carrier": "OO",
-        "accuracy": 0.8129108272355203,
-        "roc_auc": 0.5730695509791148,
-        "positive_rate": 0.18708917276447973
+        "n_test": 48378,
+        "positive_rate": 0.19174004712886022,
+        "roc_auc_origin_hour": 0.551558922177618,
+        "roc_auc_hgb_schedule": 0.5893197414557065,
+        "roc_auc_hgb_inbound": 0.7967574960515579
       },
       {
         "held_carrier": "YX",
-        "accuracy": 0.8769179591667013,
-        "roc_auc": 0.6553483034578037,
-        "positive_rate": 0.12308204083329868
-      },
-      {
-        "held_carrier": "B6",
-        "accuracy": 0.7474540865175385,
-        "roc_auc": 0.6406199574029494,
-        "positive_rate": 0.25254591348246147
-      },
-      {
-        "held_carrier": "NK",
-        "accuracy": 0.7218006370620199,
-        "roc_auc": 0.6344158669142512,
-        "positive_rate": 0.27819936293798014
-      },
-      {
-        "held_carrier": "AS",
-        "accuracy": 0.8195767468204521,
-        "roc_auc": 0.5626645235572776,
-        "positive_rate": 0.1804232531795479
-      },
-      {
-        "held_carrier": "MQ",
-        "accuracy": 0.8269577080491133,
-        "roc_auc": 0.5979607367097567,
-        "positive_rate": 0.17304229195088677
-      },
-      {
-        "held_carrier": "9E",
-        "accuracy": 0.8207008475085652,
-        "roc_auc": 0.6217817301803134,
-        "positive_rate": 0.17929915249143474
-      },
-      {
-        "held_carrier": "OH",
-        "accuracy": 0.8791295746785361,
-        "roc_auc": 0.6471990079531684,
-        "positive_rate": 0.1208704253214639
+        "n_test": 24049,
+        "positive_rate": 0.1266996548713044,
+        "roc_auc_origin_hour": 0.5896782237158278,
+        "roc_auc_hgb_schedule": 0.6735682681634365,
+        "roc_auc_hgb_inbound": 0.8267126840280609
       }
     ]
   },
   "operational_daily_replay": {
-    "replay_days": 14,
-    "mean_latency_ms": 678.1382268571373,
-    "p95_latency_ms": 797.2357571500083,
-    "mean_daily_roc_auc": 0.6242695452099886,
-    "delay_rate_drift_std_last_week": 0.033285368956359876,
-    "high_delay_low_skill_alerts": 0,
-    "fit_failures": 0
+    "replay_days": 7,
+    "fit_failures": 0,
+    "max_iter": 60,
+    "mean_roc_auc_hgb_schedule": 0.6445566884352149,
+    "mean_roc_auc_hgb_inbound": 0.7958415130239882,
+    "mean_latency_ms": 2188.2738757142956,
+    "per_day": [
+      {
+        "day": "2023-01-25",
+        "n": 16824,
+        "roc_auc_hgb_schedule": 0.5592214824879161,
+        "roc_auc_hgb_inbound": 0.7763657827729313,
+        "latency_ms": 1958.4170480000012
+      },
+      {
+        "day": "2023-01-26",
+        "n": 18395,
+        "roc_auc_hgb_schedule": 0.6491898916522537,
+        "roc_auc_hgb_inbound": 0.7972455307282996,
+        "latency_ms": 2007.3844219998591
+      },
+      {
+        "day": "2023-01-27",
+        "n": 18394,
+        "roc_auc_hgb_schedule": 0.6418671316308625,
+        "roc_auc_hgb_inbound": 0.7977717417181949,
+        "latency_ms": 2080.1512739999453
+      },
+      {
+        "day": "2023-01-28",
+        "n": 15149,
+        "roc_auc_hgb_schedule": 0.680391582726132,
+        "roc_auc_hgb_inbound": 0.7856016216934265,
+        "latency_ms": 2287.0487960001356
+      },
+      {
+        "day": "2023-01-29",
+        "n": 17881,
+        "roc_auc_hgb_schedule": 0.6858244716769417,
+        "roc_auc_hgb_inbound": 0.8198281971285433,
+        "latency_ms": 2301.7761280000286
+      },
+      {
+        "day": "2023-01-30",
+        "n": 17084,
+        "roc_auc_hgb_schedule": 0.6756686699975667,
+        "roc_auc_hgb_inbound": 0.8070784584758101,
+        "latency_ms": 2295.8181940000486
+      },
+      {
+        "day": "2023-01-31",
+        "n": 15339,
+        "roc_auc_hgb_schedule": 0.6197335888748303,
+        "roc_auc_hgb_inbound": 0.7869992586507122,
+        "latency_ms": 2387.3212680000506
+      }
+    ]
   },
-  "delay_alerts_last_day": {
-    "count": 0,
-    "samples": []
-  },
-  "trl_scope": "TRL5: departure delay (>15 min) classification validated on full BTS On-Time Performance months Jan and Jul 2023 with temporal day holdout within January, independent July season external test, leave-one-carrier-out checks, and daily rolling operational replay with latency/drift/failure reporting."
+  "maturity": "maturity level 5",
+  "limits": [
+    "Not a live airline or airport operations-control deployment.",
+    "Tail numbers are the operated aircraft in the BTS release, not a night-before plan.",
+    "July links do not see June rotations.",
+    "Cancelled and diverted flights are excluded, so delays that become cancellations are out of scope.",
+    "Inbound delay is a predictive feature. Shared weather can affect both legs, so the comparison is not a causal estimate.",
+    "Flight-level accuracy at a 0.5 cutoff is close to the majority class and is not the decision metric."
+  ]
 }
