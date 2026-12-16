@@ -1,3 +1,3 @@
-"""BTS flight delay prediction with temporal / LOO / external season validation."""
+"""Airport-day departure-delay alerts on BTS reporting-carrier on-time data."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

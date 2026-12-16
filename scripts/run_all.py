@@ -1,87 +1,91 @@
 #!/usr/bin/env python3
+"""Download public BTS months, score airport-day alerts, write results and figures."""
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from flightdelay.alerts import airport_day_alerts, summarize  # noqa: E402
-from flightdelay.evaluate import external_july_eval, leave_one_carrier_out, temporal_jan_eval  # noqa: E402
-from flightdelay.ingest import FEATURES, featurize, load_bts_zip  # noqa: E402
-from flightdelay.model import build_model  # noqa: E402
-from flightdelay.operational import daily_rolling_replay  # noqa: E402
+from flightdelay.ingest import load_bts_table  # noqa: E402
+from flightdelay.plots import plot_results  # noqa: E402
+from flightdelay.study import run_study  # noqa: E402
+
+
+def _convert(value):
+    if isinstance(value, dict):
+        return {str(key): _convert(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_convert(item) for item in value]
+    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
+        return None
+    if hasattr(value, "item") and callable(value.item):
+        try:
+            return _convert(value.item())
+        except (ValueError, AttributeError):
+            pass
+    return value
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _month_file(data_dir: Path, key: str) -> Path:
+    for name in (f"bts_{key}.zip", f"bts_{key}.csv.gz", f"bts_{key}.csv"):
+        path = data_dir / name
+        if path.exists() and path.stat().st_size > 1000:
+            return path
+    raise FileNotFoundError(f"missing BTS month {key} in {data_dir}")
 
 
 def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "download_data.py")], check=True)
-    data = ROOT / "data"
-    jan = load_bts_zip(data / "bts_2023_01.zip")
-    july = load_bts_zip(data / "bts_2023_07.zip")
-
-    temporal = temporal_jan_eval(jan)
-    external = external_july_eval(jan, july)
-    loco = leave_one_carrier_out(jan)
-    operational = daily_rolling_replay(jan, min_train_days=12)
-
-    # alerts on last january day
-    last_day = jan["FlightDate"].max().normalize()
-    day_df = jan[jan["FlightDate"].dt.normalize() == last_day]
-    carriers = sorted(jan["Reporting_Airline"].unique())
-    origins = sorted(jan["Origin"].unique())
-    train = jan[jan["FlightDate"].dt.normalize() < last_day]
-    train_f = featurize(train, carriers, origins)
-    day_f = featurize(day_df, carriers, origins)
-    model = build_model(max_iter=70)
-    model.fit(train_f[FEATURES].to_numpy(float), train_f["delayed_15"].to_numpy(int))
-    proba = model.predict_proba(day_f[FEATURES].to_numpy(float))
-    alerts = airport_day_alerts(day_f, proba)
-
-    results = {
-        "datasets": {"jan_rows": int(len(jan)), "july_rows": int(len(july))},
-        "temporal_holdout_jan": temporal,
-        "external_july": external,
-        "leave_one_carrier_out": {
-            "n_carriers": loco["n_carriers"],
-            "mean_roc_auc": loco["mean_roc_auc"],
-            "per_carrier": loco["per_carrier"],
-        },
-        "operational_daily_replay": operational,
-        "delay_alerts_last_day": summarize(alerts),
-        "trl_scope": (
-            "TRL5: departure delay (>15 min) classification validated on full BTS On-Time "
-            "Performance months Jan and Jul 2023 with temporal day holdout within January, "
-            "independent July season external test, leave-one-carrier-out checks, and daily "
-            "rolling operational replay with latency/drift/failure reporting."
-        ),
-    }
-
+    data_dir = ROOT / "data"
+    source = json.loads((data_dir / "SOURCE.json").read_text(encoding="utf-8"))
+    january_path = _month_file(data_dir, "2023_01")
+    july_path = _month_file(data_dir, "2023_07")
+    source["sha256"] = {january_path.name: _sha256(january_path), july_path.name: _sha256(july_path)}
+    january = load_bts_table(january_path)
+    july = load_bts_table(july_path)
+    results = run_study(january, july, source=source)
+    payload = _convert(results)
     out_dir = ROOT / "results"
     fig_dir = ROOT / "figures"
     out_dir.mkdir(parents=True, exist_ok=True)
     fig_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
-
-    rates = jan.groupby(jan["FlightDate"].dt.day)["delayed_15"].mean()
-    plt.figure(figsize=(8, 3))
-    plt.plot(rates.index, rates.values)
-    plt.xlabel("day of month")
-    plt.ylabel("delay rate (>15m)")
-    plt.title("BTS Jan 2023 daily delay rate")
-    plt.tight_layout()
-    plt.savefig(fig_dir / "jan_delay_rate.png", dpi=120)
-    plt.close()
-
-    print(json.dumps({k: v for k, v in results.items() if k != "leave_one_carrier_out"}, indent=2))
+    results_path = out_dir / "results.json"
+    results_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    for stale in fig_dir.glob("*"):
+        if stale.is_file():
+            stale.unlink()
+    plot_results(results_path, fig_dir)
+    summary = {
+        "january_rows": payload["dataset"]["months"]["2023-01"]["rows"],
+        "july_rows": payload["dataset"]["months"]["2023-07"]["rows"],
+        "temporal_roc_auc": {
+            name: payload["temporal_holdout_january"]["flight"][name]["roc_auc"]
+            for name in ("origin_hour_rate", "logistic_schedule", "hgb_schedule", "hgb_inbound")
+        },
+        "july_roc_auc": {
+            name: payload["external_july"]["flight"][name]["roc_auc"]
+            for name in ("origin_hour_rate", "logistic_schedule", "hgb_schedule", "hgb_inbound")
+        },
+        "temporal_airport_ap": {
+            name: payload["temporal_holdout_january"]["airport_day"][name]["average_precision_event_0_25"]
+            for name in ("origin_hour_rate", "hgb_schedule", "hgb_inbound")
+        },
+    }
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
