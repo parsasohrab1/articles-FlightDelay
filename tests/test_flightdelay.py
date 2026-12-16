@@ -8,11 +8,16 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 
 
 def _jan_path() -> Path | None:
-    for name in ("bts_2023_01.zip", "bts_2023_01.csv.gz"):
-        p = DATA / name
-        if p.exists():
-            return p
-    return None
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    from download_data import resolve_month_path  # noqa: E402
+
+    try:
+        return resolve_month_path(DATA, "bts_2023_01")
+    except FileNotFoundError:
+        return None
 
 
 def test_bts_jan_loads():

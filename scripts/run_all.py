@@ -26,12 +26,11 @@ from flightdelay.operational import daily_rolling_replay  # noqa: E402
 def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "download_data.py")], check=True)
     data = ROOT / "data"
-    jan_path = data / "bts_2023_01.zip"
-    july_path = data / "bts_2023_07.zip"
-    if not jan_path.exists():
-        jan_path = data / "bts_2023_01.csv.gz"
-    if not july_path.exists():
-        july_path = data / "bts_2023_07.csv.gz"
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from download_data import resolve_month_path  # noqa: E402
+
+    jan_path = resolve_month_path(data, "bts_2023_01")
+    july_path = resolve_month_path(data, "bts_2023_07")
     jan = load_bts_month(jan_path)
     july = load_bts_month(july_path)
 
